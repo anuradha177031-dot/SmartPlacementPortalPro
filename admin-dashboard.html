@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SPP Pro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at top left, #164a9c, #07132e 75%);
+        }
+
+        header {
+            padding: 22px 6%;
+            background: #06142c;
+            border-bottom: 1px solid #247bff;
+            box-shadow: 0 5px 20px #0005;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #ffc52e;
+            font-size: 26px;
+            font-weight: 900;
+            text-shadow: 0 3px 0 #8b4d00, 0 6px 12px #000;
+        }
+
+        .logout-btn {
+            padding: 11px 22px;
+            background: linear-gradient(#ffe779, #ffb700);
+            color: #211600;
+            border: none;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #ffb70055;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+            text-shadow: 0 3px 0 #163b70, 0 6px 12px #0009;
+        }
+
+        .subtitle {
+            color: #c7dcff;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #122f60, #08172f);
+            border: 1px solid #3b8cff;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 20px #0005;
+        }
+
+        .card h3 {
+            color: #ffdc76;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .number {
+            font-size: 35px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .section {
+            background: linear-gradient(145deg, #122f60, #08172f);
+            border: 1px solid #3b8cff;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px #0005;
+            overflow-x: auto;
+        }
+
+        h2 {
+            color: #ffcf4c;
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #315789;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        th {
+            color: #ffdc76;
+            background: #07152e;
+            white-space: nowrap;
+        }
+
+        td {
+            color: #e2edff;
+        }
+
+        tr:hover td {
+            background: #ffffff0b;
+        }
+
+        .empty {
+            color: #c7dcff;
+            padding: 12px 0;
+        }
+
+        a {
+            display: inline-block;
+            color: #ffcf4c;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .refresh-btn {
+            padding: 11px 20px;
+            border: 1px solid #ffe49a;
+            border-radius: 9px;
+            background: linear-gradient(#ffe779, #ffb700);
+            color: #211600;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 18px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 450px;
+            padding: 13px;
+            border: 1px solid #3b8cff;
+            border-radius: 9px;
+            background: #07152e;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 18px;
+        }
+
+        .search-box:focus {
+            border-color: #ffcf4c;
+            box-shadow: 0 0 8px #3b8cff66;
+        }
+
+        .search-box::placeholder {
+            color: #a9c9ef;
+        }
+
+        .view-btn {
+            padding: 9px 14px;
+            border: 1px solid #76bdff;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #267bd5, #12447f);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .view-btn:hover {
+            background: linear-gradient(135deg, #3998fa, #1b5ba5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 13px #0005;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #a9c9ef;
+            border-top: 1px solid #224d87;
+            font-size: 12px;
+        }
+
+        /* Student Details Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.78);
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: linear-gradient(145deg, #153b70, #07172f);
+            border: 1px solid #4a9cff;
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 15px 45px #0009;
+            animation: modalOpen 0.2s ease;
+        }
+
+        @keyframes modalOpen {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #6599ce;
+            border-radius: 8px;
+            background: #0a2142;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            background: #a52b3a;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .detail-item {
+            padding: 14px;
+            background: #071a35;
+            border: 1px solid #315789;
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            display: block;
+            color: #ffdc76;
+            font-size: 12px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            color: #edf5ff;
+            font-size: 15px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .modal-close-bottom {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(#ffe779, #ffb700);
+            color: #211600;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media(max-width: 600px) {
+            h1 {
+                font-size: 27px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .section {
+                padding: 16px;
+            }
+
+            .modal {
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ SMART PLACEMENT PORTAL PRO</div>
+
+    <button class="logout-btn" onclick="adminLogout()">
+        Logout ↪
+    </button>
+</header>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <p class="subtitle">
+        Manage student records and monitor placement preparation from one place.
+    </p>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>👥 Registered Students</h3>
+            <div class="number" id="studentCount">0</div>
+        </div>
+
+        <div class="card">
+            <h3>🔑 Student Login Records</h3>
+            <div class="number" id="loginCount">0</div>
+        </div>
+
+        <div class="card">
+            <h3>💼 Placement Drives</h3>
+            <div class="number" id="driveCount">0</div>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Student Management</h2>
+
+        <button class="refresh-btn" onclick="loadDashboard()">
+            ↻ Refresh Records
+        </button>
+
+        <br>
+
+        <input
+            type="text"
+            id="studentSearch"
+            class="search-box"
+            placeholder="🔍 Search by name, email, college or mobile..."
+            oninput="searchStudents()"
+        >
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>College Name</th>
+                    <th>Mobile Number</th>
+                    <th>Branch</th>
+                    <th>CGPA</th>
+                    <th>Skills</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+        </table>
+
+        <p class="empty" id="studentMessage"></p>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Student Login Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Email</th>
+                    <th>Login Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="loginTable"></tbody>
+        </table>
+
+        <p class="empty" id="loginMessage"></p>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Admin Account Information</h2>
+
+        <p class="empty">
+            <strong>Admin Email:</strong> admin@spppro.com
+            <br><br>
+            Admin login is managed through the Admin Login page.
+            Passwords are not displayed here.
+        </p>
+
+    </div>
+
+    <a href="index.html">← Back to Home</a>
+
+</div>
+
+<!-- Student Details Modal -->
+<div class="modal-overlay" id="detailsModal"
+     onclick="closeModalOnBackdrop(event)">
+
+    <div class="modal" role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Student Details</h2>
+
+            <button class="close-btn"
+                    type="button"
+                    onclick="closeStudentDetails()"
+                    aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <div class="details-grid" id="detailsContent"></div>
+
+        <button class="modal-close-bottom"
+                type="button"
+                onclick="closeStudentDetails()">
+            Close Details
+        </button>
+
+    </div>
+</div>
+
+<footer>
+    Smart Placement Portal Pro | Admin Management System
+</footer>
+
+<script>
+
+// Admin Login Protection
+if (sessionStorage.getItem("sppAdminLoggedIn") !== "true") {
+    window.location.replace("admin-login.html");
+}
+
+// Store student records
+let allStudents = [];
+
+// Admin Logout
+function adminLogout() {
+    sessionStorage.removeItem("sppAdminLoggedIn");
+    window.location.replace("admin-login.html");
+}
+
+// Safe display fallback for old student records
+function getStudentValue(value) {
+    if (value === undefined || value === null || String(value).trim() === "") {
+        return "Not provided";
+    }
+
+    return String(value);
+}
+
+// Create table cell safely
+function createCell(value) {
+    const cell = document.createElement("td");
+    cell.textContent = getStudentValue(value);
+    return cell;
+}
+
+// Display Student Records
+function displayStudents(students) {
+
+    const studentTable = document.getElementById("studentTable");
+    const studentMessage = document.getElementById("studentMessage");
+
+    studentTable.innerHTML = "";
+
+    if (students.length === 0) {
+        studentMessage.textContent = "No matching student records found.";
+        return;
+    }
+
+    studentMessage.textContent = "";
+
+    students.forEach(function(student) {
+
+        const row = document.createElement("tr");
+
+        const skills = Array.isArray(student.skills)
+            ? student.skills.join(", ")
+            : student.skills || "";
+
+        row.appendChild(createCell(student.name));
+        row.appendChild(createCell(student.email));
+        row.appendChild(createCell(student.college));
+        row.appendChild(createCell(student.mobile));
+        row.appendChild(createCell(student.branch));
+        row.appendChild(createCell(student.cgpa));
+        row.appendChild(createCell(skills));
+
+        const actionCell = document.createElement("td");
+        const viewButton = document.createElement("button");
+
+        viewButton.type = "button";
+        viewButton.className = "view-btn";
+        viewButton.textContent = "View Details";
+
+        // Find the original student record
+        const studentIndex = allStudents.indexOf(student);
+
+        viewButton.addEventListener("click", function() {
+            showStudentDetails(studentIndex);
+        });
+
+        actionCell.appendChild(viewButton);
+        row.appendChild(actionCell);
+
+        studentTable.appendChild(row);
+
+    });
+}
+
+// Search Students
+function searchStudents() {
+
+    const searchValue = document
+        .getElementById("studentSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const filteredStudents = allStudents.filter(function(student) {
+
+        const name = String(student.name || "").toLowerCase();
+        const email = String(student.email || "").toLowerCase();
+        const college = String(student.college || "").toLowerCase();
+        const mobile = String(student.mobile || "").toLowerCase();
+
+        return name.includes(searchValue) ||
+               email.includes(searchValue) ||
+               college.includes(searchValue) ||
+               mobile.includes(searchValue);
+
+    });
+
+    displayStudents(filteredStudents);
+}
+
+// Show Complete Student Details
+function showStudentDetails(index) {
+
+    const student = allStudents[index];
+
+    if (!student) {
+        return;
+    }
+
+    const detailsContent = document.getElementById("detailsContent");
+    detailsContent.innerHTML = "";
+
+    const skills = Array.isArray(student.skills)
+        ? student.skills.join(", ")
+        : student.skills || "";
+
+    const details = [
+        { label: "Full Name", value: student.name },
+        { label: "Email Address", value: student.email },
+        { label: "College Name", value: student.college },
+        { label: "Mobile Number", value: student.mobile },
+        { label: "Branch", value: student.branch },
+        { label: "Semester", value: student.semester },
+        { label: "Current CGPA", value: student.cgpa },
+        { label: "Skills", value: skills, full: true }
+    ];
+
+    details.forEach(function(item) {
+
+        const detailBox = document.createElement("div");
+
+        detailBox.className = item.full
+            ? "detail-item full"
+            : "detail-item";
+
+        const label = document.createElement("span");
+        label.className = "detail-label";
+        label.textContent = item.label;
+
+        const value = document.createElement("div");
+        value.className = "detail-value";
+        value.textContent = getStudentValue(item.value);
+
+        detailBox.appendChild(label);
+        detailBox.appendChild(value);
+
+        detailsContent.appendChild(detailBox);
+
+    });
+
+    document.getElementById("detailsModal").classList.add("show");
+}
+
+// Close Details Modal
+function closeStudentDetails() {
+    document.getElementById("detailsModal").classList.remove("show");
+}
+
+// Close modal when clicking outside the details box
+function closeModalOnBackdrop(event) {
+    if (event.target.id === "detailsModal") {
+        closeStudentDetails();
+    }
+}
+
+// Close modal with Escape key
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeStudentDetails();
+    }
+});
+
+// Load Dashboard Records
+function loadDashboard() {
+
+    let logins = [];
+    let drives = [];
+
+    try {
+
+        allStudents = JSON.parse(
+            localStorage.getItem("sppStudents") || "[]"
+        );
+
+        logins = JSON.parse(
+            localStorage.getItem("sppLoginRecords") || "[]"
+        );
+
+        drives = JSON.parse(
+            localStorage.getItem("sppDrives") || "[]"
+        );
+
+        if (!Array.isArray(allStudents)) allStudents = [];
+        if (!Array.isArray(logins)) logins = [];
+        if (!Array.isArray(drives)) drives = [];
+
+    } catch (error) {
+
+        allStudents = [];
+        logins = [];
+        drives = [];
+
+    }
+
+    document.getElementById("studentCount").textContent =
+        allStudents.length;
+
+    document.getElementById("loginCount").textContent =
+        logins.length;
+
+    document.getElementById("driveCount").textContent =
+        drives.length;
+
+    // Display all students or current search results
+    searchStudents();
+
+    const loginTable = document.getElementById("loginTable");
+    const loginMessage = document.getElementById("loginMessage");
+
+    loginTable.innerHTML = "";
+
+    if (logins.length === 0) {
+
+        loginMessage.textContent = "No login records found.";
+
+    } else {
+
+        loginMessage.textContent = "";
+
+        logins.forEach(function(login) {
+
+            const row = document.createElement("tr");
+
+            const emailCell = createCell(login.email);
+            const timeCell = createCell(login.loginTime);
+
+            row.appendChild(emailCell);
+            row.appendChild(timeCell);
+
+            loginTable.appendChild(row);
+
+        });
+
+    }
+}
+gi
+// Initial Dashboard Load
+if (sessionStorage.getItem("sppAdminLoggedIn") === "true") {
+    loadDashboard();
+}
+
+</script>
+
+</body>
+</html>

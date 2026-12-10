@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Interview Preparation | SPP Pro</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #f8fafc;
+    padding: 25px 6%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.logo {
+    color: #fbbf24;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.back {
+    color: #fbbf24;
+    text-decoration: none;
+    border: 1px solid #fbbf24;
+    padding: 11px 18px;
+    border-radius: 8px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+    background: linear-gradient(135deg, #102c50, #09172c);
+    border: 1px solid #294767;
+    border-radius: 18px;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    color: #fbbf24;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.section-title {
+    color: #fbbf24;
+    margin-bottom: 22px;
+    font-size: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #10233d;
+    border: 1px solid #294767;
+    padding: 27px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 205px;
+}
+
+.card h3 {
+    color: #fbbf24;
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    flex: 1;
+}
+
+button {
+    background: #fbbf24;
+    color: #071426;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #fcd34d;
+    transform: translateY(-2px);
+}
+
+#practiceArea {
+    display: none;
+    background: #10233d;
+    border: 1px solid #fbbf24;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 40px;
+}
+
+#categoryTitle {
+    color: #fbbf24;
+    margin-bottom: 15px;
+}
+
+#counter {
+    color: #94a3b8;
+    margin: 15px 0;
+}
+
+#question {
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.answer-heading {
+    color: #fbbf24;
+    margin-bottom: 12px;
+}
+
+#answer {
+    display: none;
+    color: #e2e8f0;
+    background: #09172c;
+    border-left: 4px solid #fbbf24;
+    padding: 22px;
+    border-radius: 8px;
+    line-height: 1.9;
+    margin: 20px 0;
+    white-space: pre-line;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.secondary {
+    background: #1e4772;
+    color: white;
+}
+
+.secondary:hover {
+    background: #285b8c;
+}
+
+#completion {
+    display: none;
+    color: #fbbf24;
+    font-size: 19px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    margin-top: 50px;
+    padding: 20px;
+}
+
+@media(max-width: 650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    #practiceArea {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SPP Pro</div>
+    <a class="back" href="index.html">Back to Home</a>
+</header>
+
+<section class="hero">
+    <h1>Professional Interview Preparation</h1>
+    <p>Build confidence, improve your technical knowledge and prepare for your dream job.</p>
+</section>
+
+<h2 class="section-title">Choose Your Interview Category</h2>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>HR Interview</h3>
+        <p>Prepare for personal introductions, strengths, weaknesses, career goals and professional communication.</p>
+        <button onclick="startPractice('hr')">Start Practice</button>
+    </div>
+
+    <div class="card">
+        <h3>Technical Interview</h3>
+        <p>Prepare Java, JavaScript, DBMS, SQL, HTML, CSS and programming fundamentals.</p>
+        <button onclick="startPractice('technical')">Start Practice</button>
+    </div>
+
+    <div class="card">
+        <h3>Coding Interview</h3>
+        <p>Improve programming logic, problem-solving skills and coding fundamentals.</p>
+        <button onclick="startPractice('coding')">Start Practice</button>
+    </div>
+
+    <div class="card">
+        <h3>Situational Interview</h3>
+        <p>Learn how to handle deadlines, teamwork, challenges and workplace situations.</p>
+        <button onclick="startPractice('situational')">Start Practice</button>
+    </div>
+
+</div>
+
+<section id="practiceArea">
+
+    <h2 id="categoryTitle"></h2>
+
+    <p id="counter"></p>
+
+    <h3 id="question"></h3>
+
+    <div id="answer">
+        <h4 class="answer-heading">Professional Sample Answer</h4>
+        <p id="answerText"></p>
+    </div>
+
+    <div class="controls" id="controls">
+        <button onclick="toggleAnswer()" id="answerButton">Show Sample Answer</button>
+        <button class="secondary" onclick="previousQuestion()">Previous</button>
+        <button onclick="nextQuestion()">Next Question</button>
+    </div>
+
+    <div id="completion">
+        Congratulations! You have completed this interview category.
+        <p style="color:#cbd5e1;font-size:15px;margin-top:10px;">
+            Keep practising to improve your confidence and interview performance.
+        </p>
+        <br>
+        <button onclick="backToCategories()">Explore Other Categories</button>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Smart Placement Portal Pro | Interview Preparation
+</footer>
+
+<script>
+
+const questions = {
+
+hr: [
+
+{
+q: "1. Tell me about yourself.",
+a: `Good morning, and thank you for giving me this opportunity to introduce myself.
+
+I am a motivated and enthusiastic student with a strong interest in technology and software development. I have basic knowledge of programming languages such as Java and JavaScript, along with web technologies like HTML and CSS. I also understand database management concepts.
+
+During my academic journey, I have worked on a project called Smart Placement Portal Pro. This project helped me understand how to develop a web-based application and manage different modules such as student registration, login and administration.
+
+My strengths include willingness to learn, adaptability, problem-solving and time management. I always try to improve my technical knowledge and take every new task as an opportunity to learn.
+
+As a fresher, my goal is to begin my professional career in a good organization where I can apply my knowledge, gain practical experience and grow as a skilled professional.
+
+Thank you.`
+},
+
+{
+q: "2. What are your strengths?",
+a: `My main strengths are my willingness to learn, adaptability, dedication and positive attitude.
+
+I am interested in learning new technologies and improving my existing skills. When I receive a task, I try to understand it properly, divide it into smaller steps and complete it with focus.
+
+I also believe in accepting feedback because it helps me identify areas where I can improve. I try to stay organized and responsible while working on academic tasks and projects.
+
+I believe these qualities will help me contribute positively to a professional team.`
+},
+
+{
+q: "3. What are your weaknesses?",
+a: `One area I am currently working on is improving my confidence while communicating in unfamiliar situations.
+
+Sometimes I take extra time to make sure my work is accurate. However, I am learning to balance quality with time management.
+
+To improve myself, I practise speaking, prepare before important tasks and set realistic deadlines. I believe recognizing a weakness and taking practical steps to improve it is an important part of professional growth.`
+},
+
+{
+q: "4. Why should we hire you?",
+a: `As a fresher, I understand that I still have a lot to learn, but I bring enthusiasm, dedication and a strong willingness to develop my skills.
+
+I have basic knowledge of programming and web development concepts. I am also familiar with working on academic projects, which has helped me understand practical problem-solving and application development.
+
+I am adaptable, responsible and open to feedback. If selected, I will work sincerely, learn from experienced team members and make consistent efforts to contribute to the organization's goals.`
+},
+
+{
+q: "5. Where do you see yourself in five years?",
+a: `In the next five years, I see myself as a skilled and confident professional with strong technical knowledge and practical industry experience.
+
+I want to work on challenging projects, improve my problem-solving abilities and become capable of handling responsibilities independently.
+
+I also want to keep learning new technologies because the IT industry continuously changes. My long-term goal is to become a valuable team member who contributes to the organization's success while growing professionally.`
+},
+
+{
+q: "6. Why do you want to work with our company?",
+a: `I would like to work with your organization because I am looking for an environment where I can learn, develop practical skills and contribute to real projects.
+
+I understand that a professional organization provides opportunities to work with experienced people, understand industry standards and improve technical knowledge.
+
+I am interested in becoming part of a team where learning, collaboration and quality work are valued. I would also make efforts to understand the company's goals and contribute sincerely.`
+},
+
+{
+q: "7. Do you prefer teamwork or individual work?",
+a: `I am comfortable with both teamwork and individual responsibilities.
+
+Teamwork allows people to share ideas, learn from different perspectives and solve problems together. It also teaches communication, cooperation and responsibility.
+
+Individual work helps me focus, manage my time and take ownership of assigned tasks.
+
+I believe the choice depends on the requirement of the project. I can work independently when needed and collaborate with a team to achieve common goals.`
+},
+
+{
+q: "8. How do you handle pressure?",
+a: `I try to remain calm and understand what needs to be completed first.
+
+I divide a large task into smaller activities, set priorities and focus on one task at a time. This helps me avoid confusion and use my time effectively.
+
+If I face a difficulty, I try to find a solution instead of panicking. I also believe communication is important when a deadline or responsibility becomes challenging.
+
+My approach is to stay organized, focused and positive under pressure.`
+},
+
+{
+q: "9. What motivates you?",
+a: `Learning something new and seeing improvement in my skills motivates me.
+
+Whenever I understand a difficult concept or successfully complete a project task, it gives me confidence to take on new challenges.
+
+I am also motivated by opportunities where I can learn from experienced people, contribute to a team and achieve meaningful results.
+
+I believe continuous improvement is important for long-term career growth.`
+},
+
+{
+q: "10. What are your career goals?",
+a: `My short-term goal is to start my career in a professional organization where I can apply my academic knowledge and gain practical experience.
+
+I want to improve my technical skills, communication abilities and understanding of real-world projects.
+
+My long-term goal is to become a skilled professional who can handle responsibilities independently, solve complex problems and contribute to the success of the organization.`
+},
+
+{
+q: "11. How do you handle criticism?",
+a: `I consider constructive criticism an opportunity to improve myself.
+
+First, I listen carefully and try to understand the feedback without taking it personally. Then I identify what needs to be improved and take practical steps to work on it.
+
+I believe nobody is perfect, and learning from mistakes is an important part of professional development.
+
+I would appreciate feedback from seniors and team members because it can help me become better at my work.`
+},
+
+{
+q: "12. What do you know about our company?",
+a: `Before attending an interview, I would research the company's background, products, services, work culture and recent achievements.
+
+I would also try to understand its industry and the role for which I have applied.
+
+This preparation helps me understand how my interests and skills connect with the organization.
+
+I believe knowing about a company shows genuine interest and helps me explain why I want to work there.`
+},
+
+{
+q: "13. Are you willing to learn new technologies?",
+a: `Yes, absolutely. I believe learning new technologies is essential in the IT industry.
+
+Technology changes continuously, so professionals need to update their knowledge and adapt to new tools and methods.
+
+Whenever I encounter something unfamiliar, I start with the fundamentals, study reliable learning material and practise through small examples.
+
+I am always interested in improving my knowledge and exploring new areas of technology.`
+},
+
+{
+q: "14. What makes you different from other candidates?",
+a: `I believe my willingness to learn, consistency and positive approach are qualities that I can bring to the role.
+
+I understand that every candidate has different strengths and experiences. Instead of comparing myself with others, I focus on improving my own abilities.
+
+I try to understand concepts clearly, practise what I learn and accept feedback.
+
+If I get this opportunity, I will demonstrate my commitment through sincere effort and continuous improvement.`
+},
+
+{
+q: "15. Do you have any questions for us?",
+a: `Yes, thank you. I would like to know more about the responsibilities of this role and the kind of projects a fresher may work on.
+
+I would also like to understand how the company supports the learning and professional development of new employees.
+
+I believe understanding these things will help me prepare better and contribute effectively if I become part of the organization.`
+}
+
+],
+
+technical: [
+
+{
+q: "1. What is Java?",
+a: `Java is a high-level, class-based and object-oriented programming language.
+
+It is widely used to develop desktop applications, web applications and enterprise software.
+
+One important feature of Java is platform independence. Java source code is compiled into bytecode, which can run on any system that has a compatible Java Virtual Machine.
+
+Java also supports object-oriented programming, exception handling, multithreading and automatic memory management.`
+},
+
+{
+q: "2. What is Object-Oriented Programming?",
+a: `Object-Oriented Programming, or OOP, is a programming approach based on classes and objects.
+
+It helps organize code into reusable and manageable components.
+
+The four main principles of OOP are Encapsulation, Inheritance, Polymorphism and Abstraction.
+
+For example, a Student class can contain data such as name and roll number along with methods that perform student-related operations.
+
+OOP improves code reusability, organization and maintainability.`
+},
+
+{
+q: "3. Explain the four pillars of OOP.",
+a: `The four pillars of Object-Oriented Programming are:
+
+1. Encapsulation: It combines data and methods inside a class and controls access to data.
+
+2. Inheritance: It allows one class to acquire properties and methods from another class.
+
+3. Polymorphism: It allows the same method or interface to behave differently in different situations.
+
+4. Abstraction: It hides unnecessary implementation details and shows only essential functionality.
+
+These principles help developers build organized, reusable and maintainable applications.`
+},
+
+{
+q: "4. What is JavaScript?",
+a: `JavaScript is a high-level programming language mainly used to make websites interactive and dynamic.
+
+It can respond to user actions such as button clicks, form submissions and keyboard input.
+
+For example, JavaScript can validate a registration form before submitting it.
+
+It is also used in server-side development through environments such as Node.js.
+
+JavaScript works with HTML and CSS to create interactive web applications.`
+},
+
+{
+q: "5. What is the difference between HTML and CSS?",
+a: `HTML stands for HyperText Markup Language. It is used to create the structure and content of a webpage.
+
+CSS stands for Cascading Style Sheets. It is used to control the appearance and layout of that webpage.
+
+For example, HTML creates a heading, paragraph or button, while CSS controls its color, size, spacing and alignment.
+
+Both technologies work together to create attractive and organized web pages.`
+},
+
+{
+q: "6. What is DBMS?",
+a: `DBMS stands for Database Management System.
+
+It is software that allows users to store, organize, retrieve, update and manage data efficiently.
+
+Examples include MySQL, Oracle and PostgreSQL.
+
+A DBMS helps reduce unnecessary data duplication, maintain data consistency and control access to information.
+
+It is commonly used in banking systems, educational applications and business software.`
+},
+
+{
+q: "7. What is SQL?",
+a: `SQL stands for Structured Query Language.
+
+It is used to communicate with relational databases and perform operations on stored data.
+
+SQL supports commands such as SELECT, INSERT, UPDATE and DELETE.
+
+For example, SELECT can retrieve records from a table, while INSERT adds new records.
+
+SQL is important for managing structured data in database applications.`
+},
+
+{
+q: "8. What is a Primary Key?",
+a: `A Primary Key is a column or combination of columns that uniquely identifies every record in a database table.
+
+A Primary Key must contain unique values and cannot contain NULL values.
+
+For example, in a Student table, Student_ID can be used as the Primary Key because every student has a different ID.
+
+It helps identify records accurately and maintain data integrity.`
+},
+
+{
+q: "9. What is a Foreign Key?",
+a: `A Foreign Key is a column in one table that refers to a Primary Key in another table.
+
+It is used to establish relationships between database tables.
+
+For example, a Student table may contain Student_ID, while a Marks table stores Student_ID as a Foreign Key.
+
+This relationship helps maintain referential integrity and connects related information across tables.`
+},
+
+{
+q: "10. What is an API?",
+a: `API stands for Application Programming Interface.
+
+It is a set of rules that allows different software applications to communicate with each other.
+
+For example, a weather application may use an API to request weather information from a weather service.
+
+APIs help applications exchange data and use services provided by other systems without needing to know all their internal implementation details.`
+},
+
+{
+q: "11. What is the difference between frontend and backend?",
+a: `Frontend is the part of an application that users can see and interact with.
+
+It commonly uses HTML, CSS and JavaScript to create the user interface.
+
+Backend handles server-side operations such as business logic, authentication and database communication.
+
+For example, in a placement portal, the registration form is part of the frontend, while processing and saving student information is a backend responsibility.`
+},
+
+{
+q: "12. What is an Array?",
+a: `An array is a data structure used to store multiple values in an indexed collection.
+
+Each element can be accessed using its index.
+
+In Java, arrays have a fixed length after creation, and their elements have a declared type.
+
+For example, an integer array can store marks such as 70, 85 and 90.
+
+Arrays are useful when working with a collection of related values.`
+},
+
+{
+q: "13. What is Exception Handling in Java?",
+a: `Exception handling is a mechanism used to handle runtime problems so that a program can respond appropriately.
+
+Java provides keywords such as try, catch, finally, throw and throws.
+
+The try block contains code that may produce an exception, while the catch block handles a matching exception.
+
+For example, exception handling can manage invalid input or division by zero.
+
+It helps improve program reliability and prevents unexpected termination in handled situations.`
+},
+
+{
+q: "14. What is the difference between Stack and Queue?",
+a: `A Stack is a linear data structure that follows the LIFO principle, which means Last In, First Out.
+
+A Queue follows the FIFO principle, which means First In, First Out.
+
+In a Stack, insertion and deletion normally happen at the top.
+
+In a Queue, insertion happens at the rear and deletion happens at the front.
+
+Stacks are used in function calls and undo operations, while queues are used in scheduling and waiting-line systems.`
+},
+
+{
+q: "15. What is Normalization in DBMS?",
+a: `Normalization is the process of organizing database tables to reduce unnecessary data duplication and improve data consistency.
+
+It divides data into related tables and establishes suitable relationships.
+
+Common normal forms include First Normal Form, Second Normal Form and Third Normal Form.
+
+For example, storing repeated department details in a separate Department table can reduce duplication.
+
+Normalization helps make database design more efficient and easier to maintain.`
+}
+
+],
+
+coding: [
+
+{
+q: "1. How do you reverse a string?",
+a: `A string can be reversed by reading its characters from the last position to the first position.
+
+One simple approach is to create an empty string and append each character in reverse order.
+
+For example:
+
+Original: HELLO
+Reversed: OLLEH
+
+In Java, we can also use the StringBuilder class and its reverse() method.
+
+This problem tests basic string handling and loop logic.`
+},
+
+{
+q: "2. What is a palindrome?",
+a: `A palindrome is a word, number or sequence that reads the same forward and backward.
+
+Examples include MADAM, LEVEL and 121.
+
+To check a palindrome, we can reverse the given value and compare it with the original value.
+
+If both values are equal, it is a palindrome. Otherwise, it is not.
+
+This question tests string manipulation, comparison and basic programming logic.`
+},
+
+{
+q: "3. Explain the Fibonacci series.",
+a: `The Fibonacci series is a sequence in which each number is calculated by adding the previous two numbers.
+
+The series generally starts with 0 and 1.
+
+Example:
+
+0, 1, 1, 2, 3, 5, 8, 13, 21
+
+To generate the series, we initialize two variables with 0 and 1. Then we repeatedly calculate their sum and update the variables.
+
+This problem is useful for understanding loops, variables and basic mathematical logic.`
+},
+
+{
+q: "4. How do you find the largest element in an array?",
+a: `To find the largest element, we initially assume that the first array element is the largest.
+
+Then we compare it with every remaining element.
+
+Whenever we find a greater value, we update the largest variable.
+
+For example:
+
+Array: 10, 25, 8, 40, 15
+
+Largest element: 40
+
+This approach requires only one traversal of the array and has a time complexity of O(n).`
+},
+
+{
+q: "5. What is the difference between an array and a linked list?",
+a: `An array stores elements in an indexed collection and generally uses contiguous memory locations.
+
+A linked list consists of nodes, where each node stores data and a reference to another node.
+
+Arrays provide fast access using an index, while linked lists make certain insertion and deletion operations easier when the required node is already known.
+
+The choice depends on the application and the operations that need to be performed frequently.`
+},
+
+{
+q: "6. What is a Stack?",
+a: `A Stack is a linear data structure that follows the LIFO principle, meaning Last In, First Out.
+
+The main operations are:
+
+Push: Adds an element to the top.
+
+Pop: Removes the top element.
+
+Peek: Returns the top element without removing it.
+
+A common real-world example is a stack of plates. The last plate placed on top is the first one removed.
+
+Stacks are also used in function calls and expression evaluation.`
+},
+
+{
+q: "7. What is a Queue?",
+a: `A Queue is a linear data structure that follows the FIFO principle, meaning First In, First Out.
+
+The main operations are:
+
+Enqueue: Inserts an element at the rear.
+
+Dequeue: Removes an element from the front.
+
+Front: Returns the first element.
+
+A simple example is a line of people waiting at a ticket counter. The person who arrives first is served first.
+
+Queues are used in scheduling, buffering and task management.`
+},
+
+{
+q: "8. What is Recursion?",
+a: `Recursion is a programming technique in which a function calls itself to solve a problem.
+
+Every recursive solution needs a base condition that stops further function calls.
+
+For example, factorial can be calculated using recursion:
+
+5! = 5 × 4 × 3 × 2 × 1 = 120
+
+The function keeps calling itself with a smaller value until it reaches the base condition.
+
+Recursion is useful for problems that can be divided into smaller similar problems.`
+},
+
+{
+q: "9. How do you check whether a number is prime?",
+a: `A prime number is a number greater than 1 that has exactly two positive factors: 1 and itself.
+
+To check whether a number is prime, we test whether it is divisible by any integer from 2 up to its square root.
+
+For example:
+
+7 is prime because it is divisible only by 1 and 7.
+
+8 is not prime because it is divisible by 2 and 4 as well as 1 and 8.
+
+This problem tests loops, conditions and mathematical reasoning.`
+},
+
+{
+q: "10. What is Time Complexity?",
+a: `Time complexity describes how the running time of an algorithm grows as the input size increases.
+
+It is commonly expressed using Big-O notation.
+
+Examples include:
+
+O(1): Constant time.
+
+O(n): Linear time.
+
+O(n²): Quadratic time.
+
+For example, accessing an array element by index usually takes O(1), while checking every element in an array takes O(n).
+
+Time complexity helps compare algorithms and choose efficient solutions.`
+},
+
+{
+q: "11. How do you sort an array?",
+a: `Sorting means arranging elements in a particular order, such as ascending or descending.
+
+One basic sorting algorithm is Bubble Sort.
+
+It repeatedly compares adjacent elements and swaps them if they are in the wrong order.
+
+For example:
+
+Original: 5, 2, 8, 1
+
+Ascending: 1, 2, 5, 8
+
+Bubble Sort is easy to understand, although its average and worst-case time complexity is O(n²).
+
+Efficient algorithms such as Merge Sort and Quick Sort are also widely used.`
+},
+
+{
+q: "12. What is Linear Search?",
+a: `Linear Search is a searching technique that checks each element one by one until the required element is found or the collection ends.
+
+For example:
+
+Array: 10, 20, 30, 40
+
+Search value: 30
+
+The algorithm checks 10, then 20, and then finds 30.
+
+Linear Search works on both sorted and unsorted collections.
+
+Its worst-case time complexity is O(n), where n is the number of elements.`
+}
+
+],
+
+situational: [
+
+{
+q: "1. How do you handle a difficult deadline?",
+a: `When I receive a task with a difficult deadline, I first try to understand the requirements and identify the most important activities.
+
+Then I divide the work into smaller tasks and arrange them according to priority.
+
+I focus on completing one task at a time while checking my progress regularly.
+
+If I face an unexpected problem, I communicate it early and discuss possible solutions.
+
+I believe proper planning, time management and communication help complete challenging tasks effectively.`
+},
+
+{
+q: "2. How would you handle a disagreement in a team?",
+a: `If I disagree with a team member, I would first listen carefully to understand their point of view.
+
+I would explain my opinion respectfully and support it with logical reasons.
+
+Instead of making the discussion personal, I would focus on the project's requirements and common objectives.
+
+If necessary, I would discuss different options with the team and choose the most suitable solution.
+
+I believe respect and communication are essential for successful teamwork.`
+},
+
+{
+q: "3. What would you do if you made a mistake?",
+a: `If I make a mistake, I would accept responsibility rather than trying to hide it.
+
+First, I would understand what caused the mistake and identify its impact.
+
+Then I would take the necessary steps to correct it and inform the relevant person if required.
+
+After solving the issue, I would learn from the experience and take precautions to avoid repeating it.
+
+I believe mistakes can become valuable learning opportunities when handled honestly and responsibly.`
+},
+
+{
+q: "4. How do you learn a new technology?",
+a: `When learning a new technology, I begin by understanding its basic concepts and purpose.
+
+After that, I follow reliable documentation, tutorials and learning materials.
+
+I practise through small examples because practical experience helps me understand concepts more clearly.
+
+Once I am comfortable with the basics, I try to apply the technology in a small project.
+
+I also review my mistakes and keep practising to improve my understanding.`
+},
+
+{
+q: "5. How would you contribute to a team?",
+a: `I would contribute to a team by completing my assigned responsibilities on time and communicating clearly with other members.
+
+I would share useful ideas, listen to suggestions and support teammates whenever possible.
+
+I believe every team member has an important role in achieving a common goal.
+
+I would also remain open to feedback and take responsibility for my work.
+
+My focus would be on cooperation, learning and delivering good results as a team.`
+},
+
+{
+q: "6. What would you do if you could not solve a problem?",
+a: `If I cannot solve a problem immediately, I would avoid making random changes without understanding the issue.
+
+I would first divide the problem into smaller parts and check what is working correctly.
+
+Then I would review relevant concepts, documentation and possible solutions.
+
+If I still need help, I would ask an experienced teammate or mentor and explain what I have already tried.
+
+This approach helps me learn while solving the problem systematically.`
+},
+
+{
+q: "7. How do you manage multiple tasks?",
+a: `When handling multiple tasks, I first prepare a list of all responsibilities and their deadlines.
+
+Then I prioritize them based on urgency and importance.
+
+I divide larger tasks into smaller activities and allocate sufficient time to each one.
+
+I also review my progress regularly and adjust my plan if priorities change.
+
+This method helps me stay organized, reduce confusion and complete responsibilities efficiently.`
+},
+
+{
+q: "8. What would you do if a team member was not completing their work?",
+a: `I would first communicate with the team member politely to understand whether they are facing any difficulty.
+
+I would listen to their concerns and see whether there is a practical way to support them.
+
+If the delay affects the project, I would discuss the situation with the team and work toward a suitable solution.
+
+If the issue continues, I would inform the team leader professionally.
+
+My aim would be to protect the project's progress while maintaining a respectful team environment.`
+},
+
+{
+q: "9. How would you handle an unhappy customer?",
+a: `I would listen patiently to understand the customer's concern without interrupting.
+
+I would remain polite, acknowledge the issue and ask relevant questions to understand the problem clearly.
+
+Then I would explain the available solution in simple language and take the necessary steps to resolve the issue.
+
+If I cannot solve it independently, I would connect the customer with the appropriate team.
+
+I believe patience, empathy and clear communication are important in customer handling.`
+},
+
+{
+q: "10. What would you do if you received a task you had never performed before?",
+a: `I would first understand the expected result, requirements and deadline of the task.
+
+Since it is unfamiliar, I would identify the knowledge and skills needed to complete it.
+
+I would study the relevant concepts, refer to reliable resources and ask questions whenever clarification is necessary.
+
+Then I would divide the work into smaller steps and review the results as I progress.
+
+I see unfamiliar tasks as opportunities to develop new skills and gain practical experience.`
+}
+
+]
+
+};
+
+let currentQuestions = [];
+let currentIndex = 0;
+
+function startPractice(category) {
+
+    currentQuestions = questions[category];
+    currentIndex = 0;
+
+    const titles = {
+        hr: "HR Interview Questions",
+        technical: "Technical Interview Questions",
+        coding: "Coding Interview Questions",
+        situational: "Situational Interview Questions"
+    };
+
+    document.getElementById("categoryTitle").textContent = titles[category];
+
+    document.getElementById("practiceArea").style.display = "block";
+    document.getElementById("controls").style.display = "flex";
+    document.getElementById("completion").style.display = "none";
+
+    displayQuestion();
+
+    document.getElementById("practiceArea").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function displayQuestion() {
+
+    const item = currentQuestions[currentIndex];
+
+    document.getElementById("question").textContent = item.q;
+
+    document.getElementById("answerText").textContent = item.a;
+
+    document.getElementById("answer").style.display = "none";
+
+    document.getElementById("answerButton").textContent = "Show Sample Answer";
+
+    document.getElementById("counter").textContent =
+        "Question " + (currentIndex + 1) +
+        " of " + currentQuestions.length;
+
+}
+
+function toggleAnswer() {
+
+    const answer = document.getElementById("answer");
+    const button = document.getElementById("answerButton");
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+        button.textContent = "Show Sample Answer";
+    } else {
+        answer.style.display = "block";
+        button.textContent = "Hide Sample Answer";
+    }
+
+}
+
+function nextQuestion() {
+
+    if (currentIndex < currentQuestions.length - 1) {
+
+        currentIndex++;
+        displayQuestion();
+
+    } else {
+
+        document.getElementById("practiceArea").style.display = "none";
+        document.getElementById("completion").style.display = "block";
+
+        document.getElementById("practiceArea").style.display = "block";
+        document.getElementById("controls").style.display = "none";
+        document.getElementById("question").textContent = "Practice Completed!";
+        document.getElementById("counter").textContent =
+            "You completed all " + currentQuestions.length + " questions.";
+
+    }
+
+}
+
+function previousQuestion() {
+
+    if (currentIndex > 0) {
+        currentIndex--;
+        displayQuestion();
+    }
+
+}
+
+function backToCategories() {
+
+    document.getElementById("practiceArea").style.display = "none";
+    document.getElementById("completion").style.display = "none";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>

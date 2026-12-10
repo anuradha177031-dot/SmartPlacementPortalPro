@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | SPP Pro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 35px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: #f3f7ff;
+            background:
+                radial-gradient(circle at top right, #174b91, transparent 40%),
+                linear-gradient(135deg, #020817, #081a35, #020817);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            padding: 35px;
+            background: rgba(8, 24, 49, 0.96);
+            border: 1px solid #28558a;
+            border-radius: 22px;
+            box-shadow: 0 0 35px rgba(28, 128, 255, 0.18);
+        }
+
+        .logo {
+            text-align: center;
+            color: #ffd166;
+            font-size: 29px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 3px 0 #77551b, 0 0 15px #72521e;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a9c1df;
+            margin-bottom: 28px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            color: #d9e8ff;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #294d78;
+            border-radius: 9px;
+            background: #07152b;
+            color: white;
+            font: inherit;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #55b8ff;
+            box-shadow: 0 0 10px rgba(85, 184, 255, 0.18);
+        }
+
+        select option {
+            background: #07152b;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .hint {
+            color: #91a9c7;
+            font-size: 12px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            color: #07152a;
+            background: linear-gradient(135deg, #ffe29a, #ffbd45);
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 189, 69, 0.2);
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #83c9ff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: #ffd166;
+        }
+
+        @media (max-width: 540px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div class="logo">SPP PRO</div>
+
+        <h1>Student Registration</h1>
+        <p class="subtitle">
+            Create your profile and take the next step toward your placement goals.
+        </p>
+
+        <form id="registrationForm">
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your full name"
+                           autocomplete="name" required>
+                </div>
+
+                <div class="field full">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="field full">
+                    <label for="password">Create Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           minlength="6" required>
+                    <span class="hint">Use at least 6 characters.</span>
+                </div>
+
+                <div class="field full">
+                    <label for="college">College Name</label>
+                    <input type="text" id="college" name="college"
+                           placeholder="Enter your college name"
+                           autocomplete="organization" required>
+                </div>
+
+                <div class="field full">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile"
+                           placeholder="Enter 10-digit mobile number"
+                           inputmode="numeric"
+                           pattern="[0-9]{10}"
+                           minlength="10" maxlength="10"
+                           autocomplete="tel" required>
+                    <span class="hint">Enter exactly 10 digits.</span>
+                </div>
+
+                <div class="field">
+                    <label for="branch">Branch</label>
+                    <select id="branch" name="branch" required>
+                        <option value="">Select branch</option>
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="IT">IT</option>
+                        <option value="EEE">EEE</option>
+                        <option value="Mechanical">Mechanical</option>
+                        <option value="Civil">Civil</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="semester">Semester</label>
+                    <select id="semester" name="semester" required>
+                        <option value="">Select semester</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="cgpa">Current CGPA</label>
+                    <input type="number" id="cgpa" name="cgpa"
+                           placeholder="e.g. 8.2"
+                           min="0" max="10" step="0.01" required>
+                </div>
+
+                <div class="field full">
+                    <label for="skills">Skills</label>
+                    <textarea id="skills" name="skills"
+                              placeholder="e.g. Java, HTML, CSS, JavaScript"
+                              required></textarea>
+                </div>
+            </div>
+
+            <button type="submit">Create Student Account →</button>
+            <p id="message" role="status" aria-live="polite"></p>
+        </form>
+
+        <a href="index.html" class="back">← Back to Home</a>
+    </main>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            message.textContent = "";
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const college = document.getElementById("college").value.trim();
+            const mobile = document.getElementById("mobile").value.trim();
+            const branch = document.getElementById("branch").value;
+            const semester = document.getElementById("semester").value;
+            const cgpa = Number(document.getElementById("cgpa").value);
+            const skills = document.getElementById("skills").value.trim();
+
+            if (!name || !email || !password || !college || !mobile ||
+                !branch || !semester || !skills) {
+                message.style.color = "#ff9999";
+                message.textContent = "Please fill in all required fields.";
+                return;
+            }
+
+            if (password.length < 6) {
+                message.style.color = "#ff9999";
+                message.textContent = "Password must contain at least 6 characters.";
+                return;
+            }
+
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                message.style.color = "#ff9999";
+                message.textContent = "Please enter a valid 10-digit mobile number.";
+                return;
+            }
+
+            if (!Number.isFinite(cgpa) || cgpa < 0 || cgpa > 10) {
+                message.style.color = "#ff9999";
+                message.textContent = "CGPA must be between 0 and 10.";
+                return;
+            }
+
+            let students = [];
+
+            try {
+                students = JSON.parse(localStorage.getItem("sppStudents") || "[]");
+
+                if (!Array.isArray(students)) {
+                    students = [];
+                }
+            } catch (error) {
+                message.style.color = "#ff9999";
+                message.textContent = "Could not read saved student records.";
+                return;
+            }
+
+            const alreadyExists = students.some(function(student) {
+                return String(student.email || "").toLowerCase() === email;
+            });
+
+            if (alreadyExists) {
+                message.style.color = "#ff9999";
+                message.textContent =
+                    "This email is already registered. Please use your existing account.";
+                return;
+            }
+
+            const newStudent = {
+                name: name,
+                email: email,
+                password: password,
+                college: college,
+                mobile: mobile,
+                branch: branch,
+                semester: semester,
+                cgpa: cgpa,
+                skills: skills
+            };
+
+            students.push(newStudent);
+
+            try {
+                localStorage.setItem("sppStudents", JSON.stringify(students));
+                sessionStorage.setItem("sppLoggedInEmail", email);
+
+                message.style.color = "#8df0b1";
+                message.textContent =
+                    "Registration successful! Opening your dashboard...";
+
+                form.querySelector("button").disabled = true;
+
+                setTimeout(function() {
+                    window.location.href = "student-dashboard.html";
+                }, 900);
+
+            } catch (error) {
+                message.style.color = "#ff9999";
+                message.textContent =
+                    "Could not save your registration. Browser storage may be full.";
+            }
+        });
+    </script>
+</body>
+</html>

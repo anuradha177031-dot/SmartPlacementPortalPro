@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | SPP Pro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: #f3f7ff;
+            background:
+                radial-gradient(circle at top right, #153b70, transparent 35%),
+                linear-gradient(135deg, #020817, #08172d, #020817);
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 38px;
+            border: 1px solid #315780;
+            border-radius: 20px;
+            background: rgba(7, 21, 43, 0.96);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            text-align: center;
+            color: #ffd166;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a8bdd9;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #dce8f8;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid #315780;
+            background: #07152b;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #60b9ff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #ffd166;
+            color: #08172d;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffe09a;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 16px;
+            color: #ff9999;
+            font-size: 14px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #a8bdd9;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">SPP PRO</div>
+
+        <h1>Admin Login</h1>
+
+        <p class="subtitle">
+            Access your placement portal control center
+        </p>
+
+        <form id="adminForm">
+
+            <label for="email">Admin Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter admin email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">Login to Dashboard</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <a href="index.html" class="back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <script>
+        const adminForm = document.getElementById("adminForm");
+
+        adminForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            // Demo credentials for this college project
+            if (
+                email === "admin@spppro.com" &&
+                password === "Admin@123"
+            ) {
+                sessionStorage.setItem("sppAdminLoggedIn", "true");
+
+                window.location.href = "admin-dashboard.html";
+            } else {
+                document.getElementById("message").textContent =
+                    "Invalid email or password. Please try again.";
+            }
+        });
+    </script>
+
+</body>
+</html>

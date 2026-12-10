@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login | SPP Pro</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: radial-gradient(ellipse at top left, #164a9c, #07132e 70%);
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    padding: 22px 7%;
+    background: #06142c;
+    border-bottom: 1px solid #247bff;
+    box-shadow: 0 5px 20px #0005;
+}
+
+.logo {
+    color: #ffc52e;
+    font-size: 26px;
+    font-weight: 900;
+    text-shadow: 0 3px 0 #8b4d00, 0 6px 12px #000;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px;
+    border-radius: 22px;
+    text-align: center;
+    background: linear-gradient(145deg, #122f60, #08172f);
+    border: 1px solid #3b8cff;
+    box-shadow: 0 10px 0 #030b19,
+                0 18px 35px #0008,
+                0 0 25px #168bff44;
+}
+
+.icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+    text-shadow: 0 5px 0 #06152c, 0 0 18px #49a5ff;
+}
+
+h1 {
+    font-size: 31px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 0 #7395c8, 0 5px 0 #163b70,
+                 0 8px 12px #0009;
+}
+
+.subtitle {
+    color: #c7dcff;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.field {
+    text-align: left;
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ffdc76;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #4b83c9;
+    border-radius: 10px;
+    background: #07152e;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: #ffc52e;
+    box-shadow: 0 0 12px #ffc52e44;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    border: 1px solid #ffe49a;
+    border-radius: 11px;
+    background: linear-gradient(#ffe779, #ffb700);
+    color: #211600;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #925b00, 0 9px 18px #0005;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+}
+
+.links {
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+a {
+    color: #ffcf4c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #ffd6d6;
+}
+
+footer {
+    text-align: center;
+    padding: 18px;
+    color: #a9c9ef;
+    border-top: 1px solid #224d87;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🎓 SPP PRO</div>
+</nav>
+
+<main>
+    <section class="login-card">
+        <div class="icon">🎓</div>
+
+        <h1>Student Login</h1>
+
+        <p class="subtitle">
+            Welcome back! Sign in to explore placement opportunities.
+        </p>
+
+        <form id="loginForm">
+            <div class="field">
+                <label for="email">Student Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your registered email"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button class="login-btn" type="submit">
+                LOGIN →
+            </button>
+
+            <p id="message" role="status"></p>
+        </form>
+
+        <div class="links">
+            Don't have an account?
+            <a href="student-registration.html">Register here</a>
+            <br>
+            <a href="index.html">← Back to Home</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Smart Placement Portal Pro | College Placement Management
+</footer>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const message = document.getElementById("message");
+
+// Read the section selected on the home page
+const params = new URLSearchParams(window.location.search);
+const requestedSection = params.get("next");
+
+const allowedSections = [
+    "placement",
+    "skills",
+    "eligibility"
+];
+
+// Save only a valid requested section
+if (allowedSections.includes(requestedSection)) {
+    sessionStorage.setItem("sppNextSection", requestedSection);
+}
+
+loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("password").value;
+
+    let students = [];
+
+    try {
+        const savedData = localStorage.getItem("sppStudents");
+        students = savedData ? JSON.parse(savedData) : [];
+    } catch (error) {
+        message.textContent = "Saved student data could not be read.";
+        return;
+    }
+
+    if (!Array.isArray(students)) {
+        message.textContent = "Student data has an invalid format.";
+        return;
+    }
+
+    const student = students.find(function(item) {
+        return item.email &&
+            item.email.trim().toLowerCase() === email;
+    });
+
+    if (!student) {
+        message.textContent =
+            "Email not found. Please register first.";
+        return;
+    }
+
+    if (student.password !== password) {
+        message.textContent =
+            "Incorrect password. Please try again.";
+        return;
+    }
+
+    sessionStorage.setItem("sppLoggedInEmail", email);
+
+    let loginRecords = [];
+
+    try {
+        loginRecords = JSON.parse(
+            localStorage.getItem("sppLoginRecords") || "[]"
+        );
+
+        if (!Array.isArray(loginRecords)) {
+            loginRecords = [];
+        }
+    } catch (error) {
+        loginRecords = [];
+    }
+
+    loginRecords.push({
+        email: email,
+        loginTime: new Date().toLocaleString()
+    });
+
+    localStorage.setItem(
+        "sppLoginRecords",
+        JSON.stringify(loginRecords)
+    );
+
+    message.style.color = "#9dffb0";
+    message.textContent =
+        "Login successful! Opening dashboard...";
+
+    setTimeout(function() {
+        window.location.href = "student-dashboard.html";
+    }, 800);
+});
+</script>
+
+</body>
+</html>

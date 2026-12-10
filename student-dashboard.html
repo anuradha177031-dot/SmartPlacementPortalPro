@@ -1,0 +1,1701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPP Pro | Student Dashboard</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#ffd76a;
+--gold2:#ffe8a6;
+--navy:#030817;
+--panel:#0b1b32;
+--border:#28557f;
+--text:#eaf1ff;
+--muted:#b5c6df;
+--blue:#216cbb;
+--green:#75e0b5;
+--red:#ff9b9b
+}
+
+body{
+font-family:"Segoe UI",Arial,sans-serif;
+background:
+radial-gradient(ellipse at 80% 15%,#25204b 0%,transparent 42%),
+radial-gradient(ellipse at 12% 30%,#103c69 0%,transparent 40%),
+#030817;
+color:var(--text);
+min-height:100vh
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+.topbar{
+position:fixed;
+z-index:100;
+top:0;
+left:0;
+right:0;
+min-height:80px;
+padding:14px 4%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(3,8,23,.97);
+border-bottom:1px solid #354158;
+box-shadow:0 8px 30px #0005
+}
+
+.brand{
+color:var(--gold);
+font-size:23px;
+font-weight:1000;
+letter-spacing:2px;
+text-shadow:0 3px 0 #80551a,0 0 15px #ffd76a35
+}
+
+.brand-subtitle{
+margin-top:6px;
+font-size:10px;
+font-weight:800;
+letter-spacing:2px;
+color:#b8d2ff
+}
+
+.status{
+background:#0b332e;
+border:1px solid #14775f;
+color:#9ef0cd;
+padding:9px 15px;
+border-radius:25px;
+font-size:10px;
+font-weight:bold
+}
+
+.sidebar{
+position:fixed;
+top:80px;
+bottom:0;
+left:0;
+width:265px;
+overflow-y:auto;
+padding:25px 18px;
+background:rgba(4,13,30,.97);
+border-right:1px solid #1b3556;
+z-index:50
+}
+
+.side-heading{
+color:#6685b2;
+font-size:10px;
+letter-spacing:2px;
+font-weight:bold;
+margin:10px 12px 16px
+}
+
+.nav-btn{
+width:100%;
+padding:14px 13px;
+margin-bottom:7px;
+background:transparent;
+border:1px solid transparent;
+border-radius:10px;
+color:#c5d5ed;
+text-align:left;
+font-size:13px;
+transition:.2s
+}
+
+.nav-btn:hover,.nav-btn.active{
+background:linear-gradient(100deg,#12345a,#10223e);
+border-color:#285b8a;
+color:var(--gold);
+box-shadow:inset 3px 0 var(--gold)
+}
+
+.nav-icon{
+display:inline-block;
+width:26px;
+font-size:16px
+}
+
+.back-home{
+margin-top:18px;
+color:#bed3f3
+}
+
+.main{
+margin-left:265px;
+padding:120px 4% 50px;
+min-height:100vh;
+max-width:1600px
+}
+
+.eyebrow{
+font-size:11px;
+font-weight:800;
+color:var(--gold);
+letter-spacing:3px;
+margin-bottom:15px
+}
+
+h1{
+font-size:clamp(29px,4vw,43px);
+line-height:1.2;
+margin-bottom:14px;
+overflow-wrap:anywhere;
+color:#fff1bd;
+text-shadow:0 3px 0 #6c4b20,0 0 22px #ffc94d20
+}
+
+h2{color:var(--gold)}
+
+.subtitle{
+color:var(--muted);
+font-size:14px;
+line-height:1.8
+}
+
+.welcome-subtitle{
+color:#c5d5e8;
+font-size:16px;
+line-height:1.8;
+max-width:700px;
+margin-top:12px;
+letter-spacing:.2px
+}
+
+.hero{
+display:flex;
+align-items:center;
+gap:28px;
+padding:34px;
+margin:28px 0;
+border:1px solid #397bb5;
+border-radius:26px;
+background:
+radial-gradient(circle at 85% 20%,#1d5b8b55,transparent 35%),
+linear-gradient(120deg,#102d50,#08182d,#123b60);
+box-shadow:0 20px 50px #0007,inset 0 0 30px #2784d020;
+position:relative;
+overflow:hidden
+}
+
+.avatar{
+flex-shrink:0;
+width:72px;
+height:72px;
+display:grid;
+place-items:center;
+border-radius:21px;
+border:1px solid var(--gold);
+color:var(--gold);
+font-size:33px;
+background:linear-gradient(140deg,#173b62,#07172b);
+box-shadow:0 0 20px #ffd76a15
+}
+
+.hero h2{
+font-size:30px;
+font-weight:800;
+letter-spacing:.5px;
+color:var(--gold);
+margin-bottom:10px;
+text-shadow:0 2px 0 #694c1b,0 5px 12px #fbbf2433;
+overflow-wrap:anywhere
+}
+
+.member-badge{
+display:inline-block;
+margin-top:12px;
+padding:7px 12px;
+border:1px solid #8c713b;
+border-radius:20px;
+color:#ffe19a;
+font-size:10px;
+font-weight:bold;
+letter-spacing:1px
+}
+
+.section-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+margin:32px 0 18px
+}
+
+.section-head h2{
+color:#d5e4ff;
+font-size:14px;
+letter-spacing:2px
+}
+
+.section-head span{
+color:#92b1df;
+font-size:11px
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:19px
+}
+
+.card{
+min-height:225px;
+padding:23px;
+border:1px solid #285a84;
+border-radius:20px;
+background:linear-gradient(145deg,#132f50,#0b1b31 85%);
+box-shadow:0 10px 24px #0002;
+transition:transform .25s,border-color .25s,box-shadow .25s;
+display:flex;
+flex-direction:column;
+align-items:flex-start
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:var(--gold);
+box-shadow:0 15px 32px #0004,0 0 18px #ffd76a12
+}
+
+.card-top{
+width:100%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:19px
+}
+
+.card-icon{
+width:46px;
+height:46px;
+display:grid;
+place-items:center;
+border-radius:13px;
+background:linear-gradient(140deg,#194c7c,#12345b);
+border:1px solid #3476ad;
+color:var(--gold);
+font-size:23px
+}
+
+.card-number{
+color:#91b3dc;
+font-size:12px;
+letter-spacing:2px
+}
+
+.card h3{
+color:#ffe29b;
+font-size:18px;
+margin-bottom:10px;
+text-shadow:0 2px 0 #63471b
+}
+
+.card p{
+color:#c2d2e8;
+font-size:13px;
+line-height:1.7;
+margin-bottom:17px;
+flex:1
+}
+
+.action-btn,.secondary-btn,.danger-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+padding:12px 16px;
+border:1px solid #428bce;
+border-radius:11px;
+color:white;
+background:linear-gradient(120deg,#216cbb,#174b94);
+font-weight:700;
+font-size:12px;
+transition:.2s;
+text-decoration:none
+}
+
+.action-btn:hover,.secondary-btn:hover{
+background:linear-gradient(120deg,#347fce,#225bb0);
+border-color:var(--gold)
+}
+
+.secondary-btn{
+background:#122b49;
+border-color:#41698d;
+color:#d9eaff
+}
+
+.danger-btn{
+background:#48232e;
+border-color:#a84d62
+}
+
+.panel{
+padding:26px;
+margin-top:24px;
+background:linear-gradient(145deg,#102845,#09172b);
+border:1px solid #2b527a;
+border-radius:20px;
+box-shadow:0 12px 30px #0002
+}
+
+.panel h2{
+margin-bottom:15px;
+text-shadow:0 2px 0 #61471d;
+font-size:20px
+}
+
+.detail-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;
+margin-top:20px
+}
+
+.detail{
+background:#10233e;
+border:1px solid #274668;
+border-radius:12px;
+padding:16px;
+overflow-wrap:anywhere
+}
+
+.detail span{
+display:block;
+font-size:10px;
+color:#91acd0;
+letter-spacing:1.5px;
+margin-bottom:10px
+}
+
+.detail strong{
+color:#fff0bd;
+font-size:14px;
+overflow-wrap:anywhere
+}
+
+.skill{
+display:inline-block;
+margin:4px;
+padding:8px 12px;
+background:#173b5f;
+border:1px solid #2e6895;
+border-radius:20px;
+color:#d9eaff;
+font-size:12px
+}
+
+.field{
+display:block;
+width:100%;
+max-width:460px;
+padding:13px;
+margin:12px 0;
+border-radius:10px;
+border:1px solid #34577c;
+background:#071529;
+color:white;
+outline:none
+}
+
+.field:focus,textarea:focus,select:focus{
+border-color:var(--gold);
+box-shadow:0 0 0 3px #ffd76a18
+}
+
+label{
+display:block;
+color:#d7e5fa;
+font-size:13px;
+margin-top:14px
+}
+
+.item{
+padding:18px;
+margin:14px 0;
+background:#10233e;
+border:1px solid #294c70;
+border-radius:12px;
+line-height:1.8
+}
+
+.item p{
+color:var(--muted);
+margin-top:8px
+}
+
+.notice{
+color:#ffcf8a;
+margin-top:15px;
+line-height:1.7;
+font-size:12px
+}
+
+.result{
+padding:14px 16px;
+margin-top:15px;
+border-radius:12px;
+background:#102d35;
+border:1px solid #28765e;
+color:#a8f0d2;
+line-height:1.7
+}
+
+.result.bad{
+background:#351d29;
+border-color:#8a4257;
+color:#ffc1c1
+}
+
+.result.neutral{
+background:#172b43;
+border-color:#42688c;
+color:#d5e7ff
+}
+
+.drive-meta{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:12px 0
+}
+
+.pill{
+font-size:11px;
+color:#d7e9ff;
+background:#173b5f;
+border:1px solid #315d83;
+border-radius:30px;
+padding:6px 10px
+}
+
+pre{
+white-space:pre-wrap;
+overflow-x:auto;
+background:#050d1b;
+border:1px solid #294c70;
+border-radius:12px;
+padding:18px;
+color:#d7eaff;
+line-height:1.8;
+margin:14px 0;
+font-size:13px
+}
+
+.option{
+display:flex;
+gap:10px;
+align-items:center;
+padding:12px;
+margin:9px 0;
+border:1px solid #294c70;
+border-radius:10px;
+background:#0b1b30;
+color:#dbe8fa;
+cursor:pointer
+}
+
+.option:hover{border-color:#d1a94d}
+.option input{accent-color:#e5bd57}
+
+.progress-track{
+height:9px;
+background:#071326;
+border:1px solid #294c70;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0
+}
+
+.progress-fill{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#216cbb,#ffd76a);
+transition:width .25s
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:12px;
+margin-top:20px
+}
+
+.stat{
+padding:17px;
+background:#10233e;
+border:1px solid #294c70;
+border-radius:13px
+}
+
+.stat strong{
+display:block;
+color:var(--gold);
+font-size:24px;
+margin-bottom:5px
+}
+
+.stat span{
+font-size:11px;
+color:#a9bfdc
+}
+
+footer{
+margin-top:45px;
+padding:25px 0;
+border-top:1px solid #203754;
+color:#8198b9;
+text-align:center;
+font-size:12px
+}
+
+@media(max-width:900px){
+.sidebar{width:215px}
+.main{
+margin-left:215px;
+padding-left:22px;
+padding-right:22px
+}
+.cards{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+.topbar{padding:12px 16px}
+.brand{font-size:19px}
+.brand-subtitle{font-size:8px;letter-spacing:1px}
+.status{font-size:9px;padding:7px}
+.sidebar{
+position:relative;
+top:80px;
+width:100%;
+height:auto;
+padding:12px;
+border-right:none;
+border-bottom:1px solid #1b3556;
+display:flex;
+flex-wrap:wrap;
+gap:5px
+}
+.side-heading{
+width:100%;
+margin-bottom:5px
+}
+.nav-btn{
+width:auto;
+padding:10px;
+margin:0;
+font-size:11px
+}
+.main{
+margin-left:0;
+padding:110px 18px 30px
+}
+.hero{padding:18px;gap:14px}
+.avatar{width:53px;height:53px}
+.hero h2{font-size:20px}
+.detail-grid{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="brand">✦ SPP PRO</div>
+    <div class="brand-subtitle">SMART PLACEMENT PORTAL · CAREER COMMAND CENTER</div>
+  </div>
+  <div class="status">● STUDENT SPACE</div>
+</header>
+
+<aside class="sidebar">
+  <div class="side-heading">STUDENT WORKSPACE</div>
+
+  <button class="nav-btn active" data-page="dashboard">
+    <span class="nav-icon">⌂</span>Dashboard
+  </button>
+
+  <button class="nav-btn" data-page="profile">
+    <span class="nav-icon">♙</span>My Profile
+  </button>
+
+  <button class="nav-btn" data-page="drives">
+    <span class="nav-icon">▣</span>Placement Drives
+  </button>
+
+  <button class="nav-btn" data-page="eligibility">
+    <span class="nav-icon">✓</span>Eligibility Checker
+  </button>
+
+  <button class="nav-btn" data-page="aptitude">
+    <span class="nav-icon">▤</span>Aptitude Practice
+  </button>
+
+  <button class="nav-btn" data-page="coding">
+    <span class="nav-icon">⌘</span>Coding Practice
+  </button>
+
+  <button class="nav-btn" data-page="interview">
+    <span class="nav-icon">✦</span>Interview Preparation
+  </button>
+
+  <button class="nav-btn back-home" id="homeButton">
+    ← Back to Home
+  </button>
+
+  <button class="nav-btn" id="logoutButton">
+    ⇥ Logout
+  </button>
+</aside>
+
+<main class="main" id="app" aria-live="polite"></main>
+
+<script>
+"use strict";
+
+let currentStudent = null;
+let aptitudeIndex = 0;
+let aptitudeScore = 0;
+let aptitudeAnswered = false;
+
+const app = document.getElementById("app");
+const navButtons = document.querySelectorAll("[data-page]");
+
+/* APTITUDE QUESTIONS */
+
+const aptitudeQuestions = [
+  {
+    q:"If 5 pens cost ₹50, what do 8 pens cost?",
+    o:["₹40","₹80","₹100","₹120"],
+    a:1,
+    why:"One pen costs ₹50 ÷ 5 = ₹10. Therefore, 8 pens cost ₹10 × 8 = ₹80."
+  },
+  {
+    q:"What is 25% of 200?",
+    o:["25","40","50","75"],
+    a:2,
+    why:"25% means one-fourth. 200 ÷ 4 = 50."
+  },
+  {
+    q:"A student scores 72 out of 90. What is the percentage?",
+    o:["70%","75%","80%","85%"],
+    a:2,
+    why:"(72 ÷ 90) × 100 = 80%."
+  },
+  {
+    q:"Find the next number: 3, 6, 12, 24, __",
+    o:["30","36","42","48"],
+    a:3,
+    why:"Each number is multiplied by 2. The next number is 24 × 2 = 48."
+  },
+  {
+    q:"A train covers 120 km in 2 hours. What is its average speed?",
+    o:["40 km/h","50 km/h","60 km/h","80 km/h"],
+    a:2,
+    why:"Speed = Distance ÷ Time = 120 ÷ 2 = 60 km/h."
+  }
+];
+
+/* SAMPLE PLACEMENT DRIVES */
+
+const drives = [
+  {
+    id:"SPD-01",
+    company:"Sample Technology Ltd.",
+    role:"Junior Software Developer",
+    package:"Illustrative: 3.5–5 LPA",
+    cgpa:7.0,
+    skills:"Java, OOP, SQL",
+    type:"Illustrative sample"
+  },
+  {
+    id:"SPD-02",
+    company:"Sample Digital Solutions",
+    role:"Frontend Developer",
+    package:"Illustrative: 3–4.5 LPA",
+    cgpa:6.5,
+    skills:"HTML, CSS, JavaScript",
+    type:"Illustrative sample"
+  },
+  {
+    id:"SPD-03",
+    company:"Sample Systems Group",
+    role:"Graduate Programmer",
+    package:"Illustrative: 2.8–4 LPA",
+    cgpa:6.0,
+    skills:"Java, Problem Solving",
+    type:"Illustrative sample"
+  }
+];
+
+/* STUDENT DATA FUNCTIONS */
+
+function getStudents(){
+  try{
+    const data=JSON.parse(localStorage.getItem("sppStudents")||"[]");
+    return Array.isArray(data)?data:[];
+  }catch(error){
+    return [];
+  }
+}
+
+function loadStudent(){
+  const students=getStudents();
+
+  const email=(
+    sessionStorage.getItem("sppLoggedInEmail")||
+    ""
+  ).trim().toLowerCase();
+
+  currentStudent=students.find(student=>
+    (student.email||"").trim().toLowerCase()===email
+  )||null;
+}
+
+/* SECURITY: HTML OUTPUT */
+
+function safe(value){
+  return String(value??"Not available").replace(
+    /[&<>"']/g,
+    char=>({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[char])
+  );
+}
+
+function getSkills(value){
+  return Array.isArray(value)
+    ?value
+    :String(value||"").split(",").map(skill=>skill.trim()).filter(Boolean);
+}
+
+/* SAVED INTEREST DATA */
+
+function getApplications(){
+  try{
+    const records=JSON.parse(localStorage.getItem("sppApplications")||"[]");
+    return Array.isArray(records)?records:[];
+  }catch(error){
+    return [];
+  }
+}
+
+function saveApplication(drive){
+  loadStudent();
+
+  if(!currentStudent){
+    alert("Student account could not be found. Please sign in again.");
+    return;
+  }
+
+  const records=getApplications();
+
+  const exists=records.some(record=>
+    record.email===currentStudent.email&&record.driveId===drive.id
+  );
+
+  if(exists){
+    alert("You have already saved interest in this sample drive.");
+    return;
+  }
+
+  records.push({
+    email:currentStudent.email,
+    driveId:drive.id,
+    role:drive.role,
+    company:drive.company,
+    savedAt:new Date().toLocaleString()
+  });
+
+  localStorage.setItem("sppApplications",JSON.stringify(records));
+
+  alert("Interest saved in this browser for project demonstration. This is not a real company application.");
+
+  render("drives");
+}
+
+/* DASHBOARD CARD */
+
+function card(icon,number,title,description,page,buttonText){
+  return `
+    <article class="card">
+      <div class="card-top">
+        <div class="card-icon">${icon}</div>
+        <span class="card-number">${number}</span>
+      </div>
+
+      <h3>${title}</h3>
+      <p>${description}</p>
+
+      <button class="action-btn" data-open="${page}">
+        ${buttonText} ↗
+      </button>
+    </article>
+  `;
+}
+
+/* STUDENT PROFILE */
+
+function profilePanel(){
+  loadStudent();
+
+  if(!currentStudent){
+    return `
+      <div class="panel">
+        <h2>Profile Not Found</h2>
+        <p class="subtitle">
+          No matching student account was found.
+          Please sign in with your registered email.
+        </p>
+        <a href="student-registration.html" class="action-btn">
+          Go to Registration →
+        </a>
+      </div>
+    `;
+  }
+
+  const s=currentStudent;
+  const skills=getSkills(s.skills);
+
+  return `
+    <div class="panel">
+      <h2>✦ Academic & Career Profile</h2>
+
+      <p class="subtitle">
+        Your registered student information and technical skills.
+      </p>
+
+      <div class="detail-grid">
+
+        <div class="detail">
+          <span>FULL NAME</span>
+          <strong>${safe(s.name)}</strong>
+        </div>
+
+        <div class="detail">
+          <span>EMAIL ADDRESS</span>
+          <strong>${safe(s.email)}</strong>
+        </div>
+
+        <div class="detail">
+          <span>BRANCH</span>
+          <strong>${safe(s.branch)}</strong>
+        </div>
+
+        <div class="detail">
+          <span>SEMESTER</span>
+          <strong>${safe(s.semester)}</strong>
+        </div>
+
+        <div class="detail">
+          <span>CGPA</span>
+          <strong>${safe(s.cgpa)}</strong>
+        </div>
+
+        <div class="detail">
+          <span>PROFILE STATUS</span>
+          <strong>Registered Student</strong>
+        </div>
+
+        <div class="detail" style="grid-column:1/-1">
+          <span>TECHNICAL SKILLS</span>
+
+          ${
+            skills.length
+            ?skills.map(skill=>`<span class="skill">${safe(skill)}</span>`).join("")
+            :"Not available"
+          }
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+/* MAIN DASHBOARD */
+
+function renderDashboard(){
+  loadStudent();
+
+  if(!currentStudent){
+    app.innerHTML=`
+      <div class="eyebrow">✦ SPP PRO STUDENT SPACE</div>
+
+      <h1>Student Profile Not Found</h1>
+
+      <p class="subtitle">
+        Your saved registration could not be matched to this session.
+        Please sign in with the correct account.
+      </p>
+
+      <a href="student-registration.html" class="action-btn">
+        Go to Registration →
+      </a>
+    `;
+    return;
+  }
+
+  const firstName=(currentStudent.name||"Student")
+    .trim().split(/\s+/)[0]||"Student";
+
+  const saved=getApplications().filter(
+    item=>item.email===currentStudent.email
+  ).length;
+
+  app.innerHTML=`
+    <div class="eyebrow">✦ WELCOME TO YOUR FUTURE</div>
+
+    <h1>Welcome, ${safe(firstName)}!</h1>
+
+    <p class="welcome-subtitle">
+      Your career journey starts here. Explore opportunities,
+      strengthen your technical skills, and prepare confidently
+      for your next step.
+    </p>
+
+    <section class="hero">
+      <div class="avatar">✦</div>
+
+      <div>
+        <h2>${safe(currentStudent.name)}</h2>
+
+        <p class="subtitle">
+          Every skill you build brings your career closer.
+        </p>
+
+        <span class="member-badge">
+          ✧ &nbsp; SPP PRO STUDENT MEMBER
+        </span>
+      </div>
+    </section>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>06</strong>
+        <span>Career tools available</span>
+      </div>
+
+      <div class="stat">
+        <strong>${saved}</strong>
+        <span>Sample drives saved</span>
+      </div>
+
+      <div class="stat">
+        <strong>${safe(currentStudent.cgpa||"—")}</strong>
+        <span>Your registered CGPA</span>
+      </div>
+
+    </div>
+
+    <div class="section-head">
+      <h2>YOUR CAREER TOOLS</h2>
+      <span>01 — 06</span>
+    </div>
+
+    <section class="cards">
+
+      ${card(
+        "♙","01","My Profile",
+        "View your academic details, branch, CGPA, and technical skills.",
+        "profile","View Profile"
+      )}
+
+      ${card(
+        "▣","02","Placement Drives",
+        "Explore illustrative job roles, skill requirements, and eligibility criteria.",
+        "drives","Explore Drives"
+      )}
+
+      ${card(
+        "✓","03","Eligibility Checker",
+        "Compare your registered CGPA with a placement requirement.",
+        "eligibility","Check Eligibility"
+      )}
+
+      ${card(
+        "▤","04","Aptitude Practice",
+        "Attempt a five-question numerical reasoning practice quiz and view your score.",
+        "aptitude","Start Practice"
+      )}
+
+      ${card(
+        "⌘","05","Coding Practice",
+        "Study beginner-friendly Java examples and practice programming logic.",
+        "coding","Start Coding"
+      )}
+
+      ${card(
+        "✦","06","Interview Preparation",
+        "Open HR, technical, coding, and situational interview questions with detailed sample answers.",
+        "interview","Prepare Now"
+      )}
+
+    </section>
+  `;
+}
+
+/* PLACEMENT DRIVES */
+
+function renderDrives(){
+  loadStudent();
+
+  const studentCgpa=Number(currentStudent?.cgpa);
+
+  const saved=getApplications().filter(
+    item=>item.email===currentStudent?.email
+  );
+
+  app.innerHTML=`
+    <div class="eyebrow">✦ OPPORTUNITY EXPLORER</div>
+
+    <h1>Placement Drives</h1>
+
+    <p class="subtitle">
+      Explore role descriptions, sample requirements,
+      and save your interest for this project demonstration.
+    </p>
+
+    <div class="notice">
+      Note: All company names, packages, and vacancies below are
+      illustrative sample data, not verified live openings.
+      Saving interest does not submit a real job application.
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>${drives.length}</strong>
+        <span>Sample opportunities</span>
+      </div>
+
+      <div class="stat">
+        <strong>${saved.length}</strong>
+        <span>Your saved interests</span>
+      </div>
+
+      <div class="stat">
+        <strong>${Number.isFinite(studentCgpa)?studentCgpa.toFixed(1):"—"}</strong>
+        <span>Your CGPA</span>
+      </div>
+
+    </div>
+
+    <section class="cards" style="margin-top:22px">
+
+      ${
+        drives.map(d=>`
+          <article class="card">
+
+            <div class="card-top">
+              <div class="card-icon">▣</div>
+              <span class="card-number">${d.id}</span>
+            </div>
+
+            <h3>${safe(d.role)}</h3>
+
+            <p><strong>${safe(d.company)}</strong></p>
+
+            <div class="drive-meta">
+              <span class="pill">${safe(d.package)}</span>
+              <span class="pill">Required CGPA: ${d.cgpa.toFixed(1)}</span>
+              <span class="pill">${safe(d.type)}</span>
+            </div>
+
+            <p><strong>Skills:</strong> ${safe(d.skills)}</p>
+
+            <p>
+              ${
+                Number.isFinite(studentCgpa)
+                ?(
+                  studentCgpa>=d.cgpa
+                  ?"Your CGPA meets this sample requirement."
+                  :"Your CGPA is below this sample requirement."
+                )
+                :"Add your CGPA in registration to check this requirement."
+              }
+            </p>
+
+            <button class="action-btn" data-apply="${d.id}">
+              Save Interest →
+            </button>
+
+          </article>
+        `).join("")
+      }
+
+    </section>
+
+    <div class="panel">
+      <h2>Your Saved Interests</h2>
+
+      ${
+        saved.length
+        ?saved.map(item=>`
+          <div class="item">
+            <strong>${safe(item.role)}</strong>
+            <p>
+              ${safe(item.company)} · Saved: ${safe(item.savedAt)}
+            </p>
+          </div>
+        `).join("")
+        :'<p class="subtitle">You have not saved interest in any sample drive yet.</p>'
+      }
+
+    </div>
+  `;
+}
+
+/* ELIGIBILITY CHECKER */
+
+function renderEligibility(){
+  app.innerHTML=`
+    <div class="eyebrow">✦ READINESS CHECK</div>
+
+    <h1>Eligibility Checker</h1>
+
+    <p class="subtitle">
+      Compare your saved CGPA with an illustrative placement requirement.
+    </p>
+
+    <div class="panel">
+
+      <h2>CGPA Requirement Analysis</h2>
+
+      <p class="subtitle">
+        Your registered CGPA is shown below.
+        Enter the minimum CGPA required by a role.
+      </p>
+
+      <div class="detail" style="max-width:460px;margin:18px 0">
+        <span>YOUR REGISTERED CGPA</span>
+        <strong id="myCgpa">Loading...</strong>
+      </div>
+
+      <label for="requiredCgpa">
+        Required CGPA (0–10)
+      </label>
+
+      <input
+        class="field"
+        id="requiredCgpa"
+        type="number"
+        min="0"
+        max="10"
+        step="0.1"
+        placeholder="For example, 7.0"
+      >
+
+      <button class="action-btn" id="checkCgpa">
+        Run Eligibility Check →
+      </button>
+
+      <div id="eligibilityResult" aria-live="polite"></div>
+
+      <p class="notice">
+        This checker compares CGPA only. Actual recruitment may include
+        additional academic, skill, and selection criteria.
+      </p>
+
+    </div>
+  `;
+
+  loadStudent();
+
+  document.getElementById("myCgpa").textContent=
+    currentStudent&&currentStudent.cgpa!==""
+    ?currentStudent.cgpa
+    :"Not available";
+}
+
+/* APTITUDE PRACTICE */
+
+function renderAptitude(){
+  aptitudeIndex=0;
+  aptitudeScore=0;
+  aptitudeAnswered=false;
+
+  app.innerHTML=`
+    <div class="eyebrow">✦ TRAIN YOUR MIND</div>
+
+    <h1>Aptitude Practice</h1>
+
+    <p class="subtitle">
+      Five sample questions · Basic numerical reasoning
+    </p>
+
+    <div class="panel">
+
+      <div class="section-head" style="margin-top:0">
+        <h2 id="quizProgress">QUESTION 1 OF 5</h2>
+        <span id="quizScore">Score: 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quizBar"></div>
+      </div>
+
+      <h2
+        id="questionText"
+        style="color:#eaf1ff;margin:24px 0 18px"
+      ></h2>
+
+      <div id="answerOptions"></div>
+
+      <div id="quizFeedback" aria-live="polite"></div>
+
+      <button
+        class="action-btn"
+        id="nextQuestion"
+        style="margin-top:15px"
+        disabled
+      >
+        Next Question →
+      </button>
+
+    </div>
+  `;
+
+  showQuestion();
+}
+
+function showQuestion(){
+  const q=aptitudeQuestions[aptitudeIndex];
+
+  aptitudeAnswered=false;
+
+  document.getElementById("quizProgress").textContent=
+    `QUESTION ${aptitudeIndex+1} OF ${aptitudeQuestions.length}`;
+
+  document.getElementById("quizScore").textContent=
+    `Score: ${aptitudeScore}`;
+
+  document.getElementById("quizBar").style.width=
+    `${(aptitudeIndex/aptitudeQuestions.length)*100}%`;
+
+  document.getElementById("questionText").textContent=q.q;
+
+  document.getElementById("quizFeedback").innerHTML="";
+
+  document.getElementById("nextQuestion").disabled=true;
+
+  document.getElementById("nextQuestion").textContent=
+    aptitudeIndex===aptitudeQuestions.length-1
+    ?"View Result →"
+    :"Next Question →";
+
+  document.getElementById("answerOptions").innerHTML=
+    q.o.map((option,index)=>`
+      <label class="option">
+        <input type="radio" name="aptAnswer" value="${index}">
+        <span>${safe(option)}</span>
+      </label>
+    `).join("");
+}
+
+function answerAptitude(){
+  if(aptitudeAnswered)return;
+
+  const selected=document.querySelector(
+    'input[name="aptAnswer"]:checked'
+  );
+
+  if(!selected){
+    alert("Please select an answer first.");
+    return;
+  }
+
+  aptitudeAnswered=true;
+
+  const q=aptitudeQuestions[aptitudeIndex];
+
+  const correct=Number(selected.value)===q.a;
+
+  if(correct)aptitudeScore++;
+
+  document.querySelectorAll(
+    'input[name="aptAnswer"]'
+  ).forEach(input=>input.disabled=true);
+
+  document.getElementById("quizFeedback").innerHTML=`
+    <div class="result ${correct?"":"bad"}">
+      <strong>
+        ${
+          correct
+          ?"Correct answer!"
+          :"Not quite. The correct answer is "+safe(q.o[q.a])+"."
+        }
+      </strong>
+
+      <p>${safe(q.why)}</p>
+    </div>
+  `;
+
+  document.getElementById("quizScore").textContent=
+    `Score: ${aptitudeScore}`;
+
+  document.getElementById("nextQuestion").disabled=false;
+}
+
+function nextAptitude(){
+  if(!aptitudeAnswered)return;
+
+  if(aptitudeIndex<aptitudeQuestions.length-1){
+    aptitudeIndex++;
+    showQuestion();
+  }else{
+    document.getElementById("quizBar").style.width="100%";
+
+    document.querySelector(".panel").innerHTML=`
+      <div class="eyebrow">✦ PRACTICE COMPLETE</div>
+
+      <h2>Your Aptitude Result</h2>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong>${aptitudeScore}/5</strong>
+          <span>Correct answers</span>
+        </div>
+
+        <div class="stat">
+          <strong>${Math.round(aptitudeScore/5*100)}%</strong>
+          <span>Accuracy</span>
+        </div>
+
+        <div class="stat">
+          <strong>${aptitudeScore>=4?"Strong":"Keep Practising"}</strong>
+          <span>Practice feedback</span>
+        </div>
+
+      </div>
+
+      <p class="subtitle" style="margin-top:18px">
+        ${
+          aptitudeScore>=4
+          ?"Good work. Continue practising to maintain your progress."
+          :"Review the explanations and try again to improve your score."
+        }
+      </p>
+
+      <button class="action-btn" id="retryQuiz" style="margin-top:18px">
+        Practice Again ↻
+      </button>
+    `;
+  }
+}
+
+/* CODING PRACTICE */
+
+function renderCoding(){
+  app.innerHTML=`
+    <div class="eyebrow">✦ LOGIC LAB</div>
+
+    <h1>Coding Practice</h1>
+
+    <p class="subtitle">
+      Java fundamentals · Beginner practice zone
+    </p>
+
+    <div class="panel">
+
+      <h2>Challenge 01 · Add Two Integers</h2>
+
+      <p class="subtitle">
+        Use variables and the addition operator to calculate the sum.
+      </p>
+
+      <pre>public class Main {
+    public static void main(String[] args) {
+        int a = 10;
+        int b = 20;
+        int sum = a + b;
+        System.out.println(sum);
+    }
+}</pre>
+
+      <div class="result neutral">
+        Expected output: <strong>30</strong>
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <h2>Challenge 02 · Check Even or Odd</h2>
+
+      <p class="subtitle">
+        The modulo operator (%) gives the remainder after division.
+      </p>
+
+      <pre>int number = 7;
+
+if (number % 2 == 0) {
+    System.out.println("Even");
+} else {
+    System.out.println("Odd");
+}</pre>
+
+      <div class="result neutral">
+        Expected output: <strong>Odd</strong>
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <h2>Challenge 03 · Find the Larger Number</h2>
+
+      <pre>int a = 15;
+int b = 21;
+
+if (a > b) {
+    System.out.println(a);
+} else {
+    System.out.println(b);
+}</pre>
+
+      <div class="result neutral">
+        Expected output: <strong>21</strong>
+      </div>
+
+      <p class="notice">
+        These are learning examples for practice.
+        They are not an online code compiler.
+      </p>
+
+    </div>
+  `;
+}
+
+/* INTERVIEW PREPARATION */
+
+function renderInterview(){
+  window.location.href="interview-practice.html";
+}
+
+/* PAGE NAVIGATION */
+
+function render(page="dashboard"){
+
+  navButtons.forEach(button=>
+    button.classList.toggle(
+      "active",
+      button.dataset.page===page
+    )
+  );
+
+  if(page==="dashboard"){
+    renderDashboard();
+  }
+  else if(page==="profile"){
+    app.innerHTML=`
+      <div class="eyebrow">✦ YOUR INFORMATION</div>
+      <h1>My Profile</h1>
+      <p class="subtitle">
+        Your academic identity and career information.
+      </p>
+      ${profilePanel()}
+    `;
+  }
+  else if(page==="drives"){
+    renderDrives();
+  }
+  else if(page==="eligibility"){
+    renderEligibility();
+  }
+  else if(page==="aptitude"){
+    renderAptitude();
+  }
+  else if(page==="coding"){
+    renderCoding();
+  }
+  else if(page==="interview"){
+    renderInterview();
+  }
+  else{
+    renderDashboard();
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* CLICK EVENTS */
+
+document.addEventListener("click",event=>{
+
+  const openButton=event.target.closest("[data-open]");
+
+  if(openButton){
+    render(openButton.dataset.open);
+    return;
+  }
+
+  const navButton=event.target.closest("[data-page]");
+
+  if(navButton){
+    render(navButton.dataset.page);
+    return;
+  }
+
+  const applyButton=event.target.closest("[data-apply]");
+
+  if(applyButton){
+    const drive=drives.find(
+      item=>item.id===applyButton.dataset.apply
+    );
+
+    if(drive)saveApplication(drive);
+    return;
+  }
+
+  if(event.target.id==="checkCgpa"){
+
+    loadStudent();
+
+    const raw=document.getElementById("requiredCgpa").value;
+    const required=Number(raw);
+
+    const result=document.getElementById("eligibilityResult");
+
+    if(
+      raw===""||
+      !Number.isFinite(required)||
+      required<0||
+      required>10
+    ){
+      result.innerHTML=`
+        <div class="result bad">
+          Enter a valid required CGPA from 0 to 10.
+        </div>
+      `;
+      return;
+    }
+
+    if(
+      !currentStudent||
+      currentStudent.cgpa===""||
+      !Number.isFinite(Number(currentStudent.cgpa))
+    ){
+      result.innerHTML=`
+        <div class="result bad">
+          Saved student CGPA is unavailable.
+          Check your registration details.
+        </div>
+      `;
+      return;
+    }
+
+    const actual=Number(currentStudent.cgpa);
+
+    result.innerHTML=actual>=required
+      ?`
+        <div class="result">
+          <strong>✓ CGPA Requirement Met</strong>
+          <p>
+            Your CGPA is ${actual.toFixed(2)} and the required CGPA is
+            ${required.toFixed(2)}. Other selection criteria may apply.
+          </p>
+        </div>
+      `
+      :`
+        <div class="result bad">
+          <strong>CGPA Requirement Not Met</strong>
+          <p>
+            Your CGPA is ${actual.toFixed(2)} and the required CGPA is
+            ${required.toFixed(2)}. Keep improving your academic and technical skills.
+          </p>
+        </div>
+      `;
+
+    return;
+  }
+
+  if(event.target.id==="nextQuestion"){
+    nextAptitude();
+    return;
+  }
+
+  if(event.target.id==="retryQuiz"){
+    renderAptitude();
+    return;
+  }
+
+});
+
+/* APTITUDE ANSWER EVENT */
+
+document.addEventListener("change",event=>{
+  if(event.target.matches('input[name="aptAnswer"]')){
+    answerAptitude();
+  }
+});
+
+/* HOME BUTTON */
+
+document.getElementById("homeButton").addEventListener("click",()=>{
+  sessionStorage.removeItem("sppNextSection");
+  window.location.href="index.html";
+});
+
+/* LOGOUT BUTTON */
+
+document.getElementById("logoutButton").addEventListener("click",()=>{
+
+  sessionStorage.removeItem("sppLoggedInEmail");
+  localStorage.removeItem("sppLoggedInEmail");
+  sessionStorage.removeItem("sppNextSection");
+
+  window.location.href="index.html";
+});
+
+/* STUDENT LOGIN CHECK AND HOME PAGE SECTION REDIRECTION */
+
+loadStudent();
+
+if(
+  !sessionStorage.getItem("sppLoggedInEmail")||
+  !currentStudent
+){
+
+  sessionStorage.removeItem("sppLoggedInEmail");
+
+  window.location.replace("student-login.html");
+
+}else{
+
+  const selectedSection=sessionStorage.getItem("sppNextSection");
+
+  const sectionPages={
+    placement:"drives",
+    skills:"coding",
+    eligibility:"eligibility"
+  };
+
+  sessionStorage.removeItem("sppNextSection");
+
+  render(sectionPages[selectedSection]||"dashboard");
+}
+
+</script>
+
+<footer>
+  Smart Placement Portal Pro · Your Career, Your Future
+</footer>
+
+</body>
+</html>

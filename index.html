@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Placement Portal Pro</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(ellipse at top, #123b82, #06132e 65%);
+    color: white;
+    min-height: 100vh;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    background: rgba(4, 18, 48, 0.9);
+    border-bottom: 1px solid #287bff;
+    box-shadow: 0 5px 25px #0066ff22;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #ffbf24;
+    text-shadow: 0 2px 0 #a95a00, 0 5px 0 #704000,
+                 0 8px 15px #000;
+}
+
+.nav-text {
+    color: #cfe7ff;
+    font-weight: bold;
+    text-shadow: 0 0 12px #168bff;
+}
+
+.hero {
+    max-width: 1450px;
+    min-height: 78vh;
+    margin: auto;
+    padding: 55px 6%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.tag {
+    color: #ffcb45;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 22px;
+    text-shadow: 0 0 14px #ffad22;
+}
+
+h1 {
+    font-size: clamp(38px, 4.2vw, 66px);
+    line-height: 1.12;
+    margin-bottom: 24px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow:
+        0 2px 0 #b8d8ff,
+        0 4px 0 #4c83ca,
+        0 7px 0 #1c4f99,
+        0 12px 18px #000b,
+        0 0 25px #328cff55;
+}
+
+h1 span {
+    display: inline-block;
+    color: #ffca35;
+    text-shadow:
+        0 2px 0 #ffe99b,
+        0 4px 0 #d98a00,
+        0 7px 0 #8d4d00,
+        0 12px 18px #000b,
+        0 0 22px #ffbd2455;
+}
+
+.description {
+    color: #d5e7ff;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 23px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 900;
+    transition: 0.25s;
+}
+
+.student {
+    color: #201400;
+    background: linear-gradient(#ffe77a, #ffb600);
+    border: 1px solid #fff0a8;
+    box-shadow: 0 5px 0 #9b6100, 0 10px 22px #ffb30045;
+    text-shadow: 0 1px #fff5bd;
+}
+
+.admin {
+    color: white;
+    background: linear-gradient(145deg, #102d64, #07152f);
+    border: 1px solid #ffc844;
+    box-shadow: 0 5px 0 #543600, 0 0 18px #167dff55;
+    text-shadow: 0 0 10px #6cb8ff;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.12);
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.feature {
+    display: inline-block;
+    color: #eaf5ff;
+    padding: 11px 15px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #1265bc, #09255e);
+    border: 1px solid #46a9ff;
+    box-shadow: 0 4px 0 #06163b, 0 0 13px #168bff44;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.feature:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(145deg, #2185e8, #103b82);
+    box-shadow: 0 5px 0 #06163b, 0 0 18px #168bff88;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 23px;
+    border: 2px solid #48baff;
+    box-shadow: 0 0 0 5px #168bff22,
+                0 0 28px #008cff88,
+                0 20px 35px #0008;
+}
+
+footer {
+    text-align: center;
+    padding: 23px;
+    color: #a9c9ef;
+    border-top: 1px solid #224d87;
+    font-size: 13px;
+}
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 6%;
+        gap: 32px;
+    }
+
+    .hero-image {
+        max-height: 380px;
+    }
+
+    nav {
+        padding: 18px 6%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+<nav>
+    <div class="logo">🎓 SPP PRO</div>
+    <div class="nav-text">Your Career Starts Here</div>
+</nav>
+
+<main class="hero">
+    <section>
+        <p class="tag">YOUR FUTURE, OUR MISSION</p>
+
+        <h1>
+            Smart Placement<br>
+            <span>Portal Pro</span>
+        </h1>
+
+        <p class="description">
+            Discover placement opportunities, showcase your skills,
+            check your eligibility and prepare for your dream career
+            with one smart platform.
+        </p>
+
+        <div class="buttons">
+            <a href="student-login.html" class="btn student">
+                🎓 Student Login →
+            </a>
+            <a href="admin-login.html" class="btn admin">
+                🛡 Admin Login →
+            </a>
+        </div>
+
+        <div class="features">
+            <a href="student-login.html?next=placement" class="feature">
+                Placement Drives →
+            </a>
+
+            <a href="student-login.html?next=skills" class="feature">
+                Skill Preparation →
+            </a>
+
+            <a href="student-login.html?next=eligibility" class="feature">
+                Eligibility Check →
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <img
+            src="placement-hero.png"
+            alt="Students exploring placement opportunities"
+            class="hero-image"
+        >
+    </section>
+</main>
+
+<footer>
+    Smart Placement Portal Pro | College Placement Management
+</footer>
+</body>
+</html>
